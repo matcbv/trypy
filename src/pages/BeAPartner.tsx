@@ -37,6 +37,7 @@ const suggestionEmailBody = encodeURIComponent(
 );
 
 export function BeAPartner() {
+	const [isVisible, setIsVisible] = useState(false);
 	const [isChecked, setIsChecked] = useState({
 		platformVisibility: false,
 		socialMedia: false,
@@ -54,15 +55,9 @@ export function BeAPartner() {
 	);
 
 	useEffect(() => {
-		const underline = document.getElementById('underline')!;
-
 		const underlineLoop = setInterval(() => {
-			underline.innerText += '_';
-			setTimeout(() => {
-				underline.innerText = underline.innerText.replace('_', '');
-			}, 500);
-			return;
-		}, 1000);
+			setIsVisible((prev) => !prev);
+		}, 600);
 
 		return () => clearInterval(underlineLoop);
 	}, []);
@@ -77,7 +72,7 @@ export function BeAPartner() {
 								<p className="font-jetbrains mb-3 text-sm tracking-wide text-gray-400">
 									/futuro/parcerias/
 									<span className="text-main-green">trypy</span>
-									<span id="underline" className="text-main-green"></span>
+									{isVisible && <span className="text-main-green">_</span>}
 								</p>
 								<h1 className="text-title-3xl mb-3 font-bold tracking-wide">
 									Torne-se um patrocinador

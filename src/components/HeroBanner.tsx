@@ -1,25 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 export function HeroBanner() {
 	const [pointerPosition, setPointerPosition] = useState({ x: 0, y: 0 });
+	const heading = useRef<HTMLHeadingElement>(null);
 
 	useEffect(() => {
-		const heading = document.querySelector('h1')!;
 		const ext = '.py'.split('');
+		const h1 = heading.current;
+		if (!h1) return;
 
-		const timerList = ext.map((letter, i) => {
-			const timerId = setTimeout(
-				() => (heading.innerText += letter),
-				300 * (i + 1),
-			);
-			return timerId;
-		});
+		const timerList = ext.map((letter, i) =>
+			setTimeout(() => (h1.innerText += letter), 300 * (i + 1)),
+		);
 
 		const underlineLoop = setInterval(() => {
-			heading.innerText += '_';
+			if (!h1.innerText.includes('_')) h1.innerText += '_';
+
 			setTimeout(() => {
-				heading.innerText = heading.innerText.replace('_', '');
+				h1.innerText = h1.innerText.replace('_', '');
 			}, 600);
 			return;
 		}, 1200);
@@ -47,7 +46,12 @@ export function HeroBanner() {
 				}}
 			></div>
 			<div className="my-[70px] flex flex-col items-start gap-y-7">
-				<h1 className="font-jetbrains text-main-green text-hero-title">try</h1>
+				<h1
+					ref={heading}
+					className="font-jetbrains text-main-green text-hero-title"
+				>
+					try
+				</h1>
 				<p className="font-jetbrains text-hero-subtitle">
 					A melhor maneira de aprender é praticando!
 				</p>
