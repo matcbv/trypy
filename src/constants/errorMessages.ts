@@ -7,6 +7,8 @@ export const firebaseErrorMessages = {
 		'Este e-mail já está associado a outro método de login. Entre com ele para continuar.',
 	'auth/user-mismatch': 'Use a mesma conta que você utilizou para entrar.',
 	'auth/popup-blocked': 'Permita pop-ups no navegador para continuar.',
+	'auth/popup-closed-by-user':
+		'A janela de login foi fechada antes de concluir a autenticação.',
 	'auth/provider-already-linked':
 		'Este método de login já está vinculado à sua conta.',
 	'auth/no-such-provider':
