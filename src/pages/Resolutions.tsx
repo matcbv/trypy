@@ -26,7 +26,6 @@ export function Resolutions() {
 							className="w-account-img"
 						/>
 					</div>
-
 					<p className="text-section-xl select-none text-shadow-[0_0_15px_#624b93]">
 						Nenhum exercício resolvido
 					</p>

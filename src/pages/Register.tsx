@@ -173,14 +173,13 @@ export function Register() {
 		switch (key) {
 			case 'password':
 				return (
-					<div ref={wrapperRef}>
+					<div ref={wrapperRef} onBlur={toggleText}>
 						<div className="relative flex items-center">
 							<input
 								type={isVisible ? 'text' : 'password'}
 								id="password"
 								onChange={handleChange}
 								onFocus={() => setHideText(false)}
-								onBlur={toggleText}
 								value={userData.password}
 								placeholder={placeholders.password}
 								className="focus:border-main-green min-h-9 w-full rounded-full border-2 border-white/30 bg-white/5 py-1 pr-10 pl-3 text-base leading-6 placeholder-red-400 transition-colors duration-300 outline-none"
@@ -188,7 +187,6 @@ export function Register() {
 							<img
 								className="absolute right-3 lg:cursor-pointer"
 								onClick={() => setIsVisible((prev) => !prev)}
-								onBlur={toggleText}
 								onFocus={() => setHideText(false)}
 								src={`/assets/images/icons/${isVisible ? 'hide' : 'show'}.png`}
 								alt={isVisible ? 'Esconder senha' : 'Exibir senha'}

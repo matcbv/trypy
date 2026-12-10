@@ -99,7 +99,7 @@ export function BeAPartner() {
 							</div>
 						</div>
 					</div>
-					<div className="text-section-xl flex flex-col gap-y-5 p-5">
+					<div className="text-section-xl flex flex-col gap-y-5">
 						<p>
 							Ao patrocinar a TryCode, sua empresa passa a fazer parte de um
 							projeto feito para mostrar que qualquer pessoa pode aprender a
@@ -176,7 +176,7 @@ export function BeAPartner() {
 									Encontre novos talentos e aproxime sua empresa de quem está
 									construindo uma carreira em tecnologia. Divulgue oportunidades
 									de estágio e emprego para estudantes e profissionais que
-									desejam desenvolver suas habilidades e ingressar no mercado.
+									desejam ingressar no mercado.
 								</p>
 							</div>
 						</div>
