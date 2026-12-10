@@ -46,6 +46,8 @@ export interface RunCodeParams {
 
 export interface TerminalContextType {
 	terminalState: TerminalState;
+	inputPrompt: string | null;
+	submitInput: (value: string) => void;
 	setTerminalState: Dispatch<SetStateAction<TerminalState>>;
 	runCode: (params: RunCodeParams) => void;
 	stopCodeExecution: () => void;

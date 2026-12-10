@@ -4,6 +4,7 @@ const initialState = {
 	status: 'idle',
 	output: null,
 	error: null,
+	solved: false,
 } as TerminalState;
 
 export default initialState;

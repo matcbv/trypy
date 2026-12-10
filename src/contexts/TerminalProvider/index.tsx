@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import initialState from './initialState';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { TerminalState } from '../../types/states';
@@ -18,6 +18,12 @@ export function TerminalProvider() {
 	const expectedOutputRef = useRef<string | null>(null);
 	// * Saída do terminal
 	const outputBufferRef = useRef<string>('');
+	const [inputPrompt, setInputPrompt] = useState<string | null>(null);
+	const { pathname } = useLocation();
+
+	useEffect(() => {
+		setTerminalState(initialState);
+	}, [pathname]);
 
 	function isExerciseSolved(): { solved: boolean; errorMessage?: string } {
 		// * Comparando as saídas caso exista uma saída esperada:
@@ -54,7 +60,7 @@ export function TerminalProvider() {
 
 		// * Resposta recebida pelo worker:
 		worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
-			const { type, status, data, error } = event.data;
+			const { type, prompt, status, data, error } = event.data;
 
 			switch (type) {
 				case 'status': {
@@ -86,6 +92,11 @@ export function TerminalProvider() {
 						...prev,
 						output: prev.output ? prev.output + '\n' + data! : data!,
 					}));
+					break;
+				}
+				case 'input-request': {
+					setInputPrompt(prompt ?? '');
+					setTerminalState((prev) => ({ ...prev, status: 'input-request' }));
 					break;
 				}
 				case 'stderr': {
@@ -171,9 +182,27 @@ export function TerminalProvider() {
 		}));
 	}
 
+	function submitInput(value: string) {
+		const worker = workerRef.current;
+		if (!worker) return;
+
+		worker.postMessage({
+			type: 'input-response',
+			value,
+		} satisfies WorkerRequest);
+		setInputPrompt(null);
+	}
+
 	return (
 		<TerminalContext
-			value={{ terminalState, setTerminalState, runCode, stopCodeExecution }}
+			value={{
+				terminalState,
+				inputPrompt,
+				submitInput,
+				setTerminalState,
+				runCode,
+				stopCodeExecution,
+			}}
 		>
 			<Outlet />
 		</TerminalContext>

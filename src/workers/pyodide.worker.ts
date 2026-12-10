@@ -3,6 +3,33 @@ import type { WorkerRequest, WorkerResponse } from '../types/workers';
 
 let pyodideInstance: PyodideInterface | null = null;
 
+const INPUT_SETUP = `
+def _setup():
+    import builtins
+    from pyodide.ffi import run_sync
+    from trypy_io import requestInput
+
+    def input(prompt=""):
+        return run_sync(requestInput(str(prompt)))
+
+    builtins.input = input
+
+_setup()
+del _setup
+`;
+
+let resolveInput: ((value: string) => void) | null = null;
+
+function requestInput(prompt: string): Promise<string> {
+	return new Promise((resolve) => {
+		resolveInput = resolve;
+		self.postMessage({
+			type: 'input-request',
+			prompt,
+		} satisfies WorkerResponse);
+	});
+}
+
 // * Wrapper aplicando tipagem para a mensagem de resposta do worker.
 const postMessageWrapper = (message: WorkerResponse) =>
 	self.postMessage(message);
@@ -19,12 +46,15 @@ async function initPyodide(): Promise<PyodideInterface> {
 		},
 	});
 
+	pyodide.registerJsModule('trypy_io', { requestInput });
+	await pyodide.runPythonAsync(INPUT_SETUP);
+
 	return pyodide;
 }
 
 // * Requisição recebida pelo worker:
 self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
-	const { type, userCode, testCode } = event.data;
+	const { type, value, userCode, testCode } = event.data;
 
 	if (type === 'init') {
 		postMessageWrapper({ type: 'status', status: 'loading' });
@@ -52,5 +82,11 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
 		} finally {
 			postMessageWrapper({ type: 'status', status: 'ready' });
 		}
+	}
+
+	if (type === 'input-response') {
+		resolveInput?.(value ?? '');
+		resolveInput = null;
+		return;
 	}
 };

@@ -23,7 +23,14 @@ interface NavigationItem {
 export type NavigationState = Record<string, NavigationItem>;
 
 export interface TerminalState {
-	status: 'idle' | 'loading' | 'ready' | 'running' | 'success' | 'error';
+	status:
+		| 'idle'
+		| 'loading'
+		| 'ready'
+		| 'running'
+		| 'success'
+		| 'error'
+		| 'input-request';
 	solved: boolean;
 	output: string | null;
 	error: string | null;
