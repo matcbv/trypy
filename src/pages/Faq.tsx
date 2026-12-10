@@ -75,7 +75,7 @@ export function Faq() {
 		return isLoading.faqCategories ? (
 			<LoadingPage />
 		) : (
-			<div className="flex min-h-screen items-center justify-center">
+			<div className="flex min-h-screen justify-center">
 				<div
 					className="relative mx-5 my-30 w-full max-w-100 lg:max-w-200"
 					style={
@@ -84,7 +84,7 @@ export function Faq() {
 						} as React.CSSProperties
 					}
 				>
-					<div className="mb-10 flex flex-col gap-y-3">
+					<div className="mb-5 flex flex-col gap-y-3">
 						<h1 className="text-title-4xl text-main-purple">
 							Precisa de ajuda?
 						</h1>
@@ -97,9 +97,9 @@ export function Faq() {
 						<input
 							type="search"
 							value={searchValue}
-							className="h-10 w-full rounded-full border-2 border-white/10 bg-white/10 pr-8 pl-3 outline-none placeholder:text-gray-400 focus:shadow-[0_0_15px_#ffffff]/15 lg:cursor-pointer lg:transition-shadow lg:duration-300"
+							className="w-full rounded-full border-2 border-white/10 bg-white/10 py-2 pr-8 pl-3 outline-none placeholder:text-gray-400 focus:shadow-[0_0_15px_#ffffff]/15 lg:cursor-pointer lg:transition-shadow lg:duration-300"
 							onChange={(e) => setSearchValue(e.currentTarget.value)}
-							placeholder="Digite sua dúvida ou palavra-chave.."
+							placeholder="Digite sua dúvida ou palavra-chave"
 						/>
 						<img
 							src={`/assets/images/icons/${searchValue ? 'cancel' : 'search'}.png`}
@@ -108,23 +108,36 @@ export function Faq() {
 							onClick={() => setSearchValue('')}
 						/>
 					</div>
-					{searchResult.length > 0 ? (
-						searchResult.map(({ categoryIcon, categoryName, question }) => (
-							<div className="mb-5 flex flex-col gap-y-3 rounded-md bg-black/40 p-5">
-								<h2 className="text-section-lg flex items-center gap-x-3">
-									<img
-										src={categoryIcon.fields.file?.url}
-										alt={categoryIcon.fields.description}
-										className="drop-shadow-[0_0_10px_var(--color-main-purple)]/50"
-									/>
-									{categoryName}
-								</h2>
-								<h3 className="text-main-purple font-bold">
-									{question.question}
-								</h3>
-								{contentfulFormatter(question.answer)}
+					{searchValue ? (
+						searchResult.length > 0 ? (
+							searchResult.map(({ categoryIcon, categoryName, question }) => (
+								<div className="mb-5 flex flex-col gap-y-3 rounded-md bg-black/40 p-5">
+									<h2 className="text-section-lg flex items-center gap-x-3">
+										<img
+											src={categoryIcon.fields.file?.url}
+											alt={categoryIcon.fields.description}
+											className="drop-shadow-[0_0_10px_var(--color-main-purple)]/50"
+										/>
+										{categoryName}
+									</h2>
+									<h3 className="text-main-purple font-bold">
+										{question.question}
+									</h3>
+									{contentfulFormatter(question.answer)}
+								</div>
+							))
+						) : (
+							<div className="flex flex-col items-center justify-center gap-y-2 rounded-full">
+								<img
+									src="/assets/images/not-found.png"
+									alt="Não encontrado"
+									className="opacity-50 drop-shadow-[0_0_20px_#ffffff]"
+								/>
+								<p className="text-gray-400 text-shadow-[0_0_10px_#ffffff80]">
+									Nenhum resultado encontrado
+								</p>
 							</div>
-						))
+						)
 					) : (
 						<div className="rounded-md bg-black/40 shadow-[0_0_40px_#000000]/40">
 							{faqCategories!.map((category, i) => (

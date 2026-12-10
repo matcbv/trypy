@@ -14,7 +14,7 @@ export function FaqCategory({ category }: { category: FaqCategory }) {
 	return (
 		<div className="p-5">
 			<div
-				className="mb-5 flex cursor-pointer items-center justify-start gap-x-3"
+				className="mb-5 flex cursor-pointer items-center gap-x-3"
 				onClick={() => {
 					setShowAnswer(false);
 					setShowQuestions((prev) => !prev);
@@ -39,21 +39,14 @@ export function FaqCategory({ category }: { category: FaqCategory }) {
 					showAnswer ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'
 				}`}
 			>
-				<div className="min-h-0 overflow-hidden">
+				<div className="overflow-hidden">
 					<div className="grid">
-						<div
-							className={`col-start-1 row-start-1 transition-opacity duration-300 ${
-								showQuestions ? 'pointer-events-none opacity-0' : 'opacity-100'
-							}`}
-						>
-							<p className="text-section-base">{category.description}</p>
-						</div>
 						<div
 							className={`col-start-1 row-start-1 grid transition-[grid-template-rows] duration-300 ${
 								showQuestions ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
 							}`}
 						>
-							<div className="min-h-0 overflow-hidden">
+							<div className="overflow-hidden">
 								<div className="flex flex-col items-start gap-y-3">
 									{category.questions.map((question) => {
 										const words = question.question.split(' ');
@@ -63,7 +56,7 @@ export function FaqCategory({ category }: { category: FaqCategory }) {
 											<button
 												key={question.question}
 												type="button"
-												className="cursor-pointer text-left"
+												className="text-section-base cursor-pointer text-left"
 												onClick={() => {
 													getAnswer(question);
 													setShowAnswer(true);
@@ -72,11 +65,10 @@ export function FaqCategory({ category }: { category: FaqCategory }) {
 												{words.join(' ')}{' '}
 												<span className="whitespace-nowrap">
 													{lastWord}
-
 													<img
 														src="/assets/images/icons/arrow-down.png"
 														alt="Exibir resposta"
-														className="ml-2 inline-block w-5 -rotate-90 align-middle"
+														className="mb-0.5 ml-2 inline-block w-5 -rotate-90"
 													/>
 												</span>
 											</button>
@@ -85,6 +77,13 @@ export function FaqCategory({ category }: { category: FaqCategory }) {
 								</div>
 							</div>
 						</div>
+						<p
+							className={`text-section-base col-start-1 row-start-1 transition-opacity duration-300 ${
+								showQuestions ? 'pointer-events-none opacity-0' : 'opacity-100'
+							}`}
+						>
+							{category.description}
+						</p>
 					</div>
 				</div>
 			</div>
@@ -93,7 +92,7 @@ export function FaqCategory({ category }: { category: FaqCategory }) {
 					showAnswer ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
 				}`}
 			>
-				<div className="min-h-0 overflow-hidden">
+				<div className="overflow-hidden">
 					<div
 						className={`transition-opacity duration-300 ${
 							showAnswer ? 'opacity-100' : 'opacity-0'
@@ -107,7 +106,7 @@ export function FaqCategory({ category }: { category: FaqCategory }) {
 							<img
 								src="/assets/images/icons/left-arrow.png"
 								alt="Voltar"
-								className="animate-translate-x w-5 transition-transform duration-300 group-hover:-translate-x-1"
+								className="w-5 transition-transform duration-300 group-hover:-translate-x-0.5"
 							/>
 							Voltar
 						</button>
