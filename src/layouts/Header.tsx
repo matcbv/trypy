@@ -16,8 +16,8 @@ const userAccountMap = [
 
 const pagesMap = [
 	{ slug: 'learning-path', title: 'Trilha de aprendizagem' },
-	{ slug: 'playground', title: 'Playground' },
 	{ slug: 'courses', title: 'Cursos' },
+	{ slug: 'playground', title: 'Playground' },
 ];
 
 export function Header() {
