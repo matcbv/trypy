@@ -5,6 +5,7 @@ import CodeMirror, { EditorView } from '@uiw/react-codemirror';
 import { python } from '@codemirror/lang-python';
 import { catppuccinFrappe } from '@catppuccin/codemirror';
 import { LoadingPage } from '../pages/LoadingPage';
+import { TerminalOutput } from '../components/TerminalOutput';
 
 export function Playground() {
 	const { terminalState, runCode, stopCodeExecution } =
@@ -56,28 +57,6 @@ export function Playground() {
 
 	const handlePointerUp = (e: PointerEvent<HTMLImageElement>) => {
 		e.currentTarget.releasePointerCapture(e.pointerId);
-	};
-
-	const statusIcon = () => {
-		if (!terminalState.output && !terminalState.error) return;
-
-		if (terminalState.status === 'running') {
-			return (
-				<img
-					src={`/assets/images/loading.png`}
-					alt="Executando"
-					className="w-5"
-				/>
-			);
-		}
-
-		return (
-			<img
-				src={`/assets/images/icons/${terminalState.error ? 'warning' : 'success'}.png`}
-				alt={`${terminalState.error ? 'Falha' : 'Sucesso'}`}
-				className="w-5"
-			/>
-		);
 	};
 
 	return (
@@ -133,7 +112,7 @@ export function Playground() {
 					)}
 				</div>
 				<div
-					className="relative h-[2px] overflow-visible rounded-full bg-gray-500 lg:h-full lg:w-[2px]"
+					className="relative h-[2px] overflow-visible rounded-full bg-gray-500 lg:h-full lg:w-[2px] lg:cursor-pointer"
 					onPointerDown={handlePointerDown}
 					onPointerMove={handlePointerMove}
 					onPointerUp={handlePointerUp}
@@ -144,22 +123,14 @@ export function Playground() {
 					<img
 						src={`/assets/images/icons/resize-${isDesktop ? 'width' : 'height'}.png`}
 						alt="Redimensionar"
-						className="absolute top-1/2 left-1/2 w-8 max-w-none -translate-x-1/2 -translate-y-1/2 touch-none lg:cursor-pointer"
+						className="absolute top-1/2 left-1/2 z-10 w-8 max-w-none -translate-x-1/2 -translate-y-1/2 touch-none"
 					/>
 				</div>
 				<div
-					className="bg-terminal-background customScrollbar flex flex-col overflow-auto rounded-b-md lg:h-full lg:rounded-r-md lg:rounded-bl-none"
+					className="bg-terminal-background customScrollbar flex flex-col overflow-x-clip overflow-y-auto rounded-b-md lg:h-full lg:rounded-r-md lg:rounded-bl-none"
 					style={{ width: `${outputWidth}%`, height: `${outputHeight}%` }}
 				>
-					<div className="border-main-purple font-jetbrains flex items-center gap-x-2 border-b px-5 py-2 text-sm">
-						Saída:
-						{statusIcon()}
-					</div>
-					<div className="flex-1 px-5 py-2">
-						<code className="text-sm whitespace-pre-wrap">
-							{terminalState.error || terminalState.output}
-						</code>
-					</div>
+					<TerminalOutput />
 				</div>
 			</div>
 		</div>

@@ -11,6 +11,7 @@ import { highlightCode } from '../lib/shiki';
 import { TerminalContext } from '../contexts/TerminalProvider/context';
 import { useSafeContext } from '../hooks/useSafeContext';
 import { LoadingPage } from './LoadingPage';
+import { TerminalOutput } from '../components/TerminalOutput';
 
 type Content = {
 	title: string;
@@ -144,7 +145,7 @@ export function Home() {
 	const [doneProgressSubtopics, setDoneProgressSubtopics] = useState<number[]>(
 		[],
 	);
-	const { terminalState, runCode, stopCodeExecution } =
+	const { terminalState, setTerminalState, runCode, stopCodeExecution } =
 		useSafeContext(TerminalContext);
 	const [userCode, setUserCode] = useState<string>('');
 	const [currentExample, setCurrentExample] = useState<string | null>(null);
@@ -223,28 +224,6 @@ export function Home() {
 		e.currentTarget.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
 	};
 
-	const statusIcon = () => {
-		if (!terminalState.output && !terminalState.error) return;
-
-		if (terminalState.status === 'running') {
-			return (
-				<img
-					src={`/assets/images/loading.png`}
-					alt="Executando"
-					className="w-5"
-				/>
-			);
-		}
-
-		return (
-			<img
-				src={`/assets/images/icons/${terminalState.error ? 'warning' : 'success'}.png`}
-				alt={`${terminalState.error ? 'Falha' : 'Sucesso'}`}
-				className="w-5"
-			/>
-		);
-	};
-
 	return (
 		<>
 			<div className="flex w-full justify-center">
@@ -252,22 +231,19 @@ export function Home() {
 			</div>
 			<hr className="border-indigo-900" />
 			<section className="relative mx-5 flex items-center justify-center py-30 lg:mx-10">
-				<div className="flex flex-col gap-y-5">
-					<div className="max-w-300">
-						<h2 className="text-main-green text-title-4xl mb-5">
-							Aprenda Python passo a passo
-						</h2>
-						<p className="text-section-xl">
-							Aqui, aprender vai além de ler ou assistir a aulas. Você aprende
-							Python na prática, com conteúdos didáticos e exercícios
-							interativos, e escreve seus próprios códigos em vez de só copiar e
-							colar.
-						</p>
-					</div>
-					<div className="flex max-w-300 flex-col-reverse items-start gap-7 lg:flex-row">
+				<div className="flex max-w-300 flex-col gap-y-5">
+					<h2 className="text-main-green text-title-4xl">
+						Aprenda Python passo a passo
+					</h2>
+					<p className="text-section-xl">
+						Aqui, aprender vai além de ler ou assistir a aulas. Você aprende
+						Python na prática, com conteúdos didáticos e exercícios interativos,
+						escrevendo seus próprios códigos em vez de só copiar e colar.
+					</p>
+					<div className="flex flex-col-reverse items-start gap-7 lg:flex-row">
 						<div className="flex-2">
 							<div className="mb-5 rounded-md bg-white/10 p-5 outline outline-white/30 lg:h-135">
-								<div className="group bg-main-bg relative mb-5 aspect-video overflow-hidden">
+								<div className="group bg-main-bg relative mb-5 aspect-video overflow-hidden rounded-md">
 									<video
 										src={
 											cardsContent.find(({ title }) => title === selectedCard)
@@ -279,7 +255,7 @@ export function Home() {
 										playsInline
 										disablePictureInPicture
 										controlsList="nodownload"
-										className="rounded-md object-contain"
+										className="object-contain"
 									></video>
 									<img
 										src="/assets/images/icons/fullscreen.png"
@@ -352,17 +328,15 @@ export function Home() {
 			<hr className="border-indigo-900" />
 			<section className="relative mx-5 flex items-center justify-center py-30 lg:mx-10">
 				<div className="flex w-full max-w-300 flex-col gap-y-5">
-					<div>
-						<h2 className="text-main-purple text-title-4xl mb-5">
-							Um espaço para explorar Python
-						</h2>
-						<p className="text-section-xl">
-							Pratique Python direto no navegador, sem precisar instalar nada.
-							Escreva seus próprios códigos, execute-os no terminal integrado e
-							veja os resultados na hora. Explore exemplos, teste ideias e
-							aprenda programação no seu ritmo.
-						</p>
-					</div>
+					<h2 className="text-main-purple text-title-4xl">
+						Um espaço para explorar Python
+					</h2>
+					<p className="text-section-xl">
+						Pratique Python direto no navegador, sem precisar instalar nada.
+						Escreva seus próprios códigos, execute-os no terminal integrado e
+						veja os resultados na hora. Explore exemplos, teste ideias e aprenda
+						programação no seu ritmo.
+					</p>
 					<div className="flex flex-col gap-5 lg:flex-row">
 						<div className="bg-terminal-background/50 outline-main-purple/40 flex flex-1 flex-col rounded-md p-5 outline">
 							<h3 className="text-section-lg mb-5 font-bold">
@@ -400,6 +374,11 @@ export function Home() {
 									type="button"
 									className="form-btn text-section-base self-start"
 									onClick={() => {
+										setTerminalState((prev) => ({
+											...prev,
+											output: null,
+											solved: false,
+										}));
 										setCurrentExample(null);
 										setUserCode('');
 									}}
@@ -457,15 +436,7 @@ export function Home() {
 									)}
 								</div>
 								<div className="bg-terminal-background customScrollbar flex flex-1 flex-col overflow-auto rounded-b-md lg:h-full">
-									<div className="border-main-purple font-jetbrains flex items-center gap-x-2 border-b px-5 py-2 text-sm">
-										Saída:
-										{statusIcon()}
-									</div>
-									<div className="flex-1 px-5 py-2">
-										<code className="text-sm whitespace-pre-wrap">
-											{terminalState.error || terminalState.output}
-										</code>
-									</div>
+									<TerminalOutput />
 								</div>
 							</div>
 						</div>
@@ -479,10 +450,8 @@ export function Home() {
 							type="button"
 							className="lg:hover:bg-main-purple/70 px-section-btn py-section-btn text-section-btn font-jetbrains border-main-purple relative inline-block cursor-pointer self-start rounded-md border bg-white/5 font-bold transition-all duration-300 lg:hover:border-black lg:hover:shadow-[0_0_15px_var(--color-main-purple)]/30"
 						>
-							<p className="relative">
-								Experimente o terminal
-								{isVisible && <span className="absolute">_</span>}
-							</p>
+							Experimente o terminal
+							{isVisible && <span className="absolute">_</span>}
 						</Link>
 					</div>
 				</div>

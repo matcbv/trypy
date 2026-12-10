@@ -12,6 +12,7 @@ import { userDataRef, userProgressRef } from '../database/refs/userRefs';
 import { logError, logSuccess } from '../utils/logger';
 import { db } from '../database/configs/firebase';
 import { useRequireUser } from '../hooks/useRequireUser';
+import { TerminalOutput } from './TerminalOutput';
 
 export function Terminal({ subtopicData }: { subtopicData: SubtopicData }) {
 	const { progressState, setProgressState } = useSafeContext(ProgressContext);
@@ -83,24 +84,6 @@ export function Terminal({ subtopicData }: { subtopicData: SubtopicData }) {
 		setUserCode(subtopicData.starterCode || '');
 	}, [subtopicData, setTerminalState]);
 
-	const statusIcon = () => {
-		if (!terminalState.output && !terminalState.error) return;
-
-		if (terminalState.status === 'running') {
-			return (
-				<img src={`/assets/images/loading.png`} alt="Status" className="w-5" />
-			);
-		}
-
-		return (
-			<img
-				src={`/assets/images/icons/${terminalState.error ? 'warning' : 'success'}.png`}
-				alt="Status"
-				className="w-5"
-			/>
-		);
-	};
-
 	return (
 		<div className="flex flex-col">
 			<div className="mb-5 flex items-center gap-x-2">
@@ -160,16 +143,8 @@ export function Terminal({ subtopicData }: { subtopicData: SubtopicData }) {
 						></CodeMirror>
 					)}
 				</div>
-				<div className="bg-terminal-background rounded-b-md">
-					<div className="border-main-purple font-jetbrains flex items-center gap-x-2 border-b px-5 py-2 text-sm">
-						Saída:
-						{statusIcon()}
-					</div>
-					<div className="customScrollbar h-50 overflow-auto px-5 py-2">
-						<code className="text-sm whitespace-pre-wrap">
-							{terminalState.error || terminalState.output}
-						</code>
-					</div>
+				<div className="bg-terminal-background h-50 rounded-b-md">
+					<TerminalOutput />
 				</div>
 			</div>
 		</div>
