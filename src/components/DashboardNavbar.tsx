@@ -35,7 +35,7 @@ export function DashboardNavbar() {
 					<li key={object.title}>
 						<Link
 							to={`/dashboard/${object.slug}`}
-							className="flex w-full gap-x-2 bg-white/10 px-6 py-5 hover:bg-[radial-gradient(ellipse,transparent,#ffffff1a)]"
+							className="flex w-full gap-x-2 bg-white/10 px-6 py-5 transition-[background-color] duration-300 hover:bg-white/20"
 						>
 							<img
 								alt="Ícone"
@@ -49,7 +49,7 @@ export function DashboardNavbar() {
 				<li>
 					<button
 						type="button"
-						className="flex w-full cursor-pointer gap-x-2 bg-white/10 px-6 py-5 hover:bg-[radial-gradient(ellipse,transparent,#ff00001a)]"
+						className="flex w-full cursor-pointer gap-x-2 bg-white/10 px-6 py-5 transition-[background-color] duration-300 hover:bg-red-400/20"
 						onClick={() => void logoutWrapper()}
 					>
 						<img
