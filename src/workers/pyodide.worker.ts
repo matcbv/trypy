@@ -79,8 +79,6 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
 			postMessageWrapper({ type: 'status', status: 'success' });
 		} catch (error) {
 			postMessageWrapper({ type: 'error', error: (error as Error).message });
-		} finally {
-			postMessageWrapper({ type: 'status', status: 'ready' });
 		}
 	}
 

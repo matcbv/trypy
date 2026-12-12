@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import {
+	useEffect,
+	useRef,
+	useState,
+	type KeyboardEvent,
+	type ReactElement,
+} from 'react';
 import { TerminalContext } from '../contexts/TerminalProvider/context';
 import { useSafeContext } from '../hooks/useSafeContext';
 
@@ -6,9 +12,45 @@ export function TerminalOutput() {
 	const { terminalState, inputPrompt, submitInput } =
 		useSafeContext(TerminalContext);
 	const [inputValue, setInputValue] = useState('');
+	const [statusIcon, setStatusIcon] = useState<ReactElement | null>(null);
 	const textareaRef = useRef<HTMLTextAreaElement>(null);
 
 	useEffect(() => {
+		switch (terminalState.status) {
+			case 'running':
+			case 'input-request':
+				setStatusIcon(
+					<img
+						src={`/assets/images/loading.png`}
+						alt="Executando"
+						className="w-5"
+					/>,
+				);
+				break;
+			case 'success':
+				setStatusIcon(
+					<img
+						src="/assets/images/icons/success.png"
+						alt="Sucesso"
+						className="w-5"
+					/>,
+				);
+				break;
+			case 'error':
+				setStatusIcon(
+					<img
+						src="/assets/images/icons/warning.png"
+						alt="Falha"
+						className="w-5"
+					/>,
+				);
+				break;
+			case 'loading':
+			case 'ready':
+				setStatusIcon(null);
+				break;
+		}
+
 		setInputValue('');
 
 		const input = textareaRef.current;
@@ -16,28 +58,6 @@ export function TerminalOutput() {
 
 		input.focus();
 	}, [terminalState.status]);
-
-	const statusIcon = () => {
-		if (!terminalState.output && !terminalState.error) return;
-
-		if (terminalState.status === 'running') {
-			return (
-				<img
-					src={`/assets/images/loading.png`}
-					alt="Executando"
-					className="w-5"
-				/>
-			);
-		}
-
-		return (
-			<img
-				src={`/assets/images/icons/${terminalState.error ? 'warning' : 'success'}.png`}
-				alt={`${terminalState.error ? 'Falha' : 'Sucesso'}`}
-				className="w-5"
-			/>
-		);
-	};
 
 	const handleKeyDown = (e: KeyboardEvent) => {
 		if (e.key !== 'Enter') return;
@@ -50,7 +70,7 @@ export function TerminalOutput() {
 		<>
 			<div className="border-main-purple font-jetbrains flex items-center gap-x-2 border-b px-5 py-2 text-sm">
 				Saída:
-				{statusIcon()}
+				{statusIcon}
 			</div>
 			<div className="flex-1 px-5 py-2">
 				{terminalState.status === 'input-request' ? (

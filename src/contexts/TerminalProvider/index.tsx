@@ -79,7 +79,6 @@ export function TerminalProvider() {
 					}
 
 					setTerminalState((prev) => ({ ...prev, status: status! }));
-
 					break;
 				}
 				case 'stdout': {
