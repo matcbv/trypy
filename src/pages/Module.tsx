@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { ModuleSideBar } from '../components/ModuleSideBar';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { contentfulFormatter } from '../content/formatters/contentfulFormatter';
@@ -25,32 +25,40 @@ export function Module() {
 	const footerRef = useRef<HTMLElement>(null);
 	const moduleRef = useRef<HTMLDivElement>(null);
 	const params = useParams<{ moduleId: string }>();
+	const navigate = useNavigate();
 
 	const currentModule = useMemo(
 		() => modules?.find((module) => module.slug === params.moduleId) ?? null,
 		[modules, params.moduleId],
 	);
 
-	const currentTopic = useMemo(() => {
-		if (!currentModule || !navigationState) return null;
-		return (
-			currentModule.topics.find(
-				(topic) =>
-					topic.slug === navigationState[currentModule.slug]?.currentTopic,
-			) ?? null
-		);
-	}, [currentModule, navigationState]);
+	useEffect(() => {
+		if (!isLoading.modules && !currentModule) {
+			void navigate('/NotFound', { replace: true });
+		}
+	}, [isLoading.modules, currentModule, navigate]);
 
-	const currentSubtopic = useMemo(() => {
-		if (!currentTopic || !currentModule || !navigationState) return null;
-		return (
-			currentTopic.subtopics.find(
-				(subtopic) =>
-					subtopic.slug ===
-					navigationState[currentModule.slug]?.currentSubtopic,
-			) ?? null
-		);
-	}, [currentModule, currentTopic, navigationState]);
+	const currentTopic =
+		currentModule && navigationState
+			? (currentModule.topics.find(
+					(topic) =>
+						topic.slug === navigationState[currentModule.slug]?.currentTopic,
+				) ?? null)
+			: null;
+
+	const currentSubtopic =
+		currentTopic && currentModule && navigationState
+			? (currentTopic.subtopics.find(
+					(subtopic) =>
+						subtopic.slug ===
+						navigationState[currentModule.slug]?.currentSubtopic,
+				) ?? null)
+			: null;
+
+	useEffect(() => {
+		setShowSolutionCode(false);
+		setEnableBlurTransition(false);
+	}, [currentSubtopic]);
 
 	// * useEffect para aparição e posicionamento do botão de scroll para o topo.
 	useEffect(() => {
@@ -90,11 +98,6 @@ export function Module() {
 
 		return () => window.removeEventListener('scroll', handleScroll);
 	}, []);
-
-	useEffect(() => {
-		setShowSolutionCode(false);
-		setEnableBlurTransition(false);
-	}, [currentSubtopic]);
 
 	const moduleContent = () => {
 		switch (currentSubtopic?.subtopicType) {
@@ -159,12 +162,15 @@ export function Module() {
 	if (errorData.error) {
 		return <ErrorPage onRetry={refreshModules} />;
 	} else {
-		return isLoading.modules ? (
+		return isLoading.modules ||
+			!currentModule ||
+			!currentTopic ||
+			!currentSubtopic ? (
 			<LoadingPage />
 		) : (
 			<div className="relative mx-[10px] my-30 flex min-h-screen justify-center lg:mx-[50px] lg:gap-x-10">
 				<ModuleSideBar
-					currentModule={currentModule!}
+					currentModule={currentModule}
 					sidebarButtonOffset={sidebarButtonOffset}
 				/>
 				<div
@@ -172,8 +178,8 @@ export function Module() {
 					className="bg-module-background max-w-300 min-w-0 flex-1 rounded-lg p-[30px] shadow-[0_0_20px_#ffffff]/5 lg:p-10"
 					style={
 						{
-							'--theme-color': `var(${themeStyles[currentModule!.theme].color})`,
-							'--highlight-theme-color': `var(${themeStyles[currentModule!.theme].highlight})`,
+							'--theme-color': `var(${themeStyles[currentModule.theme].color})`,
+							'--highlight-theme-color': `var(${themeStyles[currentModule.theme].highlight})`,
 						} as React.CSSProperties
 					}
 				>
@@ -188,9 +194,9 @@ export function Module() {
 						{moduleContent()}
 					</div>
 					<ModuleButtons
-						moduleData={currentModule!}
-						topicData={currentTopic!}
-						subtopicData={currentSubtopic!}
+						moduleData={currentModule}
+						topicData={currentTopic}
+						subtopicData={currentSubtopic}
 					/>
 				</div>
 				{scrollY > 0 && (
