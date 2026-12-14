@@ -30,6 +30,7 @@
 	--height-blob-1: clamp(12.5rem, 7.6087rem + 21.7391vw, 25rem);
 	--width-blob-2: clamp(18.75rem, 11.413rem + 32.6087vw, 37.5rem);
 	--height-blob-2: clamp(9.375rem, 5.7065rem + 16.3043vw, 18.75rem);
+	--width-confused-snake: clamp(10rem, 8rem + 8vw, 12.5rem);
 	--size-snake: clamp(8rem, 28vmin, 14rem);
 
 	/* Backgrounds */

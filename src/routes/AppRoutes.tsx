@@ -37,6 +37,7 @@ import { LinkEmail } from '../pages/LinkEmail';
 import { linkEmailMiddleware } from '../middlewares/linkEmailMiddleware';
 import { Faq } from '../pages/Faq';
 import { Courses } from '../pages/Courses';
+import { NotFound } from '../pages/NotFound';
 
 export function AppRoutes() {
 	return (
@@ -108,6 +109,7 @@ export function AppRoutes() {
 									<Route path="/help" element={<Faq />} />
 									<Route path="/about-us" element={<AboutUs />} />
 									<Route path="/be-a-partner" element={<BeAPartner />} />
+									<Route path="*" element={<NotFound />} />
 								</Route>
 							</Routes>
 						</NavigationProvider>
