@@ -12,9 +12,21 @@ export function Resolutions() {
 			</h1>
 			{authState.data && Object.keys(authState.data.resolutions).length > 0 ? (
 				<div className="flex flex-col gap-y-5">
-					{authState.data.resolutions.map(({ slug, title, code }) => (
-						<ResolutionCard key={slug} slug={slug} title={title} code={code} />
-					))}
+					{Object.entries(authState.data.resolutions).map(
+						([moduleSlug, resolutions]) => (
+							<div className="flex flex-col gap-y-3">
+								<h2 className="text-lg">{moduleSlug}</h2>
+								{resolutions.map(({ slug, title, code }) => (
+									<ResolutionCard
+										key={slug}
+										slug={slug}
+										title={title}
+										code={code}
+									/>
+								))}
+							</div>
+						),
+					)}
 				</div>
 			) : (
 				<div className="flex flex-col items-center justify-center gap-y-5 opacity-60">

@@ -1,6 +1,6 @@
 import { useSafeContext } from '../hooks/useSafeContext';
 import { TerminalContext } from '../contexts/TerminalProvider/context';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import CodeMirror, { EditorView } from '@uiw/react-codemirror';
 import { python } from '@codemirror/lang-python';
 import { catppuccinFrappe } from '@catppuccin/codemirror';
@@ -13,14 +13,23 @@ import { logError, logSuccess } from '../utils/logger';
 import { db } from '../database/configs/firebase';
 import { useRequireUser } from '../hooks/useRequireUser';
 import { TerminalOutput } from './TerminalOutput';
+import { useParams } from 'react-router-dom';
+import { ContentfulContentContext } from '../contexts/ContentfulContentProvider/context';
 
 export function Terminal({ subtopicData }: { subtopicData: SubtopicData }) {
+	const { modules } = useSafeContext(ContentfulContentContext);
 	const { progressState, setProgressState } = useSafeContext(ProgressContext);
 	const { terminalState, setTerminalState, runCode, stopCodeExecution } =
 		useSafeContext(TerminalContext);
 	const [userCode, setUserCode] = useState<string>('');
 	const lastRunRef = useRef<{ slug: string; code: string } | null>(null);
 	const requireUser = useRequireUser();
+	const params = useParams<{ moduleId: string }>();
+
+	const currentModule = useMemo(
+		() => modules?.find((module) => module.slug === params.moduleId) ?? null,
+		[modules, params.moduleId],
+	);
 
 	const solved =
 		terminalState.solved ||
@@ -45,7 +54,7 @@ export function Terminal({ subtopicData }: { subtopicData: SubtopicData }) {
 
 				const batch = writeBatch(db);
 				batch.update(userDataRef(user.uid), {
-					resolutions: arrayUnion({
+					[`resolutions.${currentModule!.title}`]: arrayUnion({
 						slug: subtopicData.slug,
 						title: subtopicData.title,
 						code: lastRun.code,

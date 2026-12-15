@@ -80,7 +80,7 @@ export const signInWithProvider = async ({
 		birthDate: null,
 		createdAt: new Date(),
 		supporter: false,
-		resolutions: [],
+		resolutions: {},
 	};
 
 	const batch = writeBatch(db);

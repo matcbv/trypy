@@ -9,5 +9,5 @@ export interface UserData {
 	picture: string | null;
 	createdAt: Date;
 	supporter: boolean;
-	resolutions: { slug: string; title: string; code: string }[];
+	resolutions: Record<string, { slug: string; title: string; code: string }[]>;
 }

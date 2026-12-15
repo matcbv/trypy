@@ -124,7 +124,7 @@ export function Register() {
 					picture: null,
 					createdAt: new Date(),
 					supporter: false,
-					resolutions: [],
+					resolutions: {},
 				},
 				modules,
 			});
