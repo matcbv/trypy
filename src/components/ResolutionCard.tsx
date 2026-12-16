@@ -5,7 +5,7 @@ import { NavigationContext } from '../contexts/NavigationProvider/context';
 import { highlightCode } from '../lib/shiki';
 import { ContentfulContentContext } from '../contexts/ContentfulContentProvider/context';
 
-interface ResolutionCardProps {
+export interface ResolutionCardProps {
 	slug: string;
 	title: string;
 	code: string;

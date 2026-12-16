@@ -52,11 +52,13 @@ export function Terminal({ subtopicData }: { subtopicData: SubtopicData }) {
 			try {
 				const user = await requireUser();
 
+				const title = subtopicData.title.split(' - ').at(-1);
+
 				const batch = writeBatch(db);
 				batch.update(userDataRef(user.uid), {
 					[`resolutions.${currentModule!.title}`]: arrayUnion({
 						slug: subtopicData.slug,
-						title: subtopicData.title,
+						title,
 						code: lastRun.code,
 					}),
 				});
