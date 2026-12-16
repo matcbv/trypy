@@ -9,19 +9,12 @@ import type { Node, Text } from '@contentful/rich-text-types';
 import type { FaqQuestion } from '../types/content';
 import { contentfulFormatter } from '../content/formatters/contentfulFormatter';
 import type { ResolvedAsset } from '../types/richText';
+import { normalizeText } from '../utils/normalizeText';
 
 interface SearchResultProps {
 	categoryIcon: ResolvedAsset;
 	categoryName: string;
 	question: FaqQuestion;
-}
-
-function normalizeText(value: string): string {
-	return value
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.trim()
-		.toLowerCase();
 }
 
 function getText(node: Node): string {
@@ -97,7 +90,7 @@ export function Faq() {
 						<input
 							type="search"
 							value={searchValue}
-							className="w-full rounded-full border-2 border-white/10 bg-white/10 py-2 pr-8 pl-3 outline-none placeholder:text-gray-400 focus:shadow-[0_0_15px_#ffffff]/15 lg:cursor-pointer lg:transition-shadow lg:duration-300"
+							className="w-full rounded-full border-2 border-white/15 bg-white/10 py-2 pr-8 pl-3 outline-none placeholder:text-gray-400 focus:shadow-[0_0_15px_#ffffff]/15 lg:cursor-pointer lg:transition-shadow lg:duration-300"
 							onChange={(e) => setSearchValue(e.currentTarget.value)}
 							placeholder="Digite sua dúvida ou palavra-chave"
 						/>
