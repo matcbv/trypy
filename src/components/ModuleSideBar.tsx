@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ProgressContext } from '../contexts/ProgressProvider/context';
 import { useSafeContext } from '../hooks/useSafeContext';
 import type { ModuleData, SubtopicData, TopicData } from '../types/content';
-import { SearchInput } from './SearchInput';
 import { NavigationContext } from '../contexts/NavigationProvider/context';
 import { logInfo } from '../utils/logger';
+import { normalizeText } from '../utils/normalizeText';
+import type { Block, Inline, Node, Text } from '@contentful/rich-text-types';
 
 interface SidebarProps {
 	currentModule: ModuleData;
@@ -22,6 +23,16 @@ export interface SearchResult {
 	subtopicSlug: SubtopicData['slug'];
 	subtopicTitle: SubtopicData['title'];
 	subtopicType: SubtopicData['subtopicType'];
+}
+
+function getText(node: Node): string {
+	if (node.nodeType === 'text') {
+		const textNode = node as Text;
+		return textNode.value;
+	}
+
+	const narrowedNode = node as Block | Inline;
+	return narrowedNode.content?.map(getText).join('') ?? '';
 }
 
 export function ModuleSideBar({
@@ -163,7 +174,10 @@ export function ModuleSideBar({
 		if (!sidebar || !sidebarIcon) return;
 
 		const handleClick = (e: globalThis.MouseEvent) => {
-			if (e.target !== sidebarIcon && !sidebar.contains(e.target as Node)) {
+			if (
+				e.target !== sidebarIcon &&
+				!sidebar.contains(e.target as globalThis.Node)
+			) {
 				setIsSidebarOpen(false);
 			}
 		};
@@ -172,6 +186,38 @@ export function ModuleSideBar({
 
 		return () => document.removeEventListener('click', handleClick);
 	}, [isDesktop]);
+
+	useEffect(() => {
+		const search = normalizeText(searchValue);
+
+		if (!search) {
+			setSearchResult([]);
+			return;
+		}
+
+		const results: SearchResult[] = [];
+
+		currentModule.topics.forEach((topic) => {
+			if (isTopicBlocked(topic.slug)) return;
+
+			topic.subtopics.forEach((subtopic) => {
+				if (!subtopic.content) return;
+
+				const textContent = normalizeText(getText(subtopic.content));
+
+				if (textContent.includes(search)) {
+					results.push({
+						topicSlug: topic.slug,
+						subtopicTitle: subtopic.title,
+						subtopicSlug: subtopic.slug,
+						subtopicType: subtopic.subtopicType,
+					});
+				}
+			});
+		});
+
+		setSearchResult(results);
+	}, [searchValue, currentModule, setSearchResult, isTopicBlocked]);
 
 	const topicIconData = (topic: TopicData) => {
 		if (progressState.doneTopics.includes(topic.slug)) {
@@ -198,13 +244,21 @@ export function ModuleSideBar({
 				className={`${isSidebarOpen ? 'visible left-0' : 'invisible -left-75'} absolute z-20 h-full w-75 rounded-lg bg-white/5 shadow-[0_0_20px_#ffffff]/5 backdrop-blur-lg transition-[left,visibility] duration-500 lg:relative lg:h-auto`}
 			>
 				<div className="customScrollbar sticky top-[70px] h-[calc(100vh-120px)] overflow-x-auto p-3 lg:h-fit">
-					<SearchInput
-						currentModule={currentModule}
-						searchValue={searchValue}
-						setSearchValue={setSearchValue}
-						setSearchResult={setSearchResult}
-						isTopicBlocked={isTopicBlocked}
-					/>
+					<div className="relative mb-4">
+						<input
+							type="search"
+							value={searchValue}
+							className="h-10 w-full rounded-md border-2 border-white/15 bg-white/10 pr-8 pl-2 outline-none placeholder:text-gray-400 focus:shadow-[0_0_15px_#ffffff]/15 lg:cursor-pointer lg:transition-shadow lg:duration-300"
+							onChange={(e) => setSearchValue(e.currentTarget.value)}
+							placeholder="Título ou palavra-chave"
+						/>
+						<img
+							src={`/assets/images/icons/${searchValue ? 'cancel' : 'search'}.png`}
+							alt={searchValue ? 'Cancelar' : 'Pesquisar'}
+							className="absolute top-1/2 -right-1 -translate-x-1/2 -translate-y-1/2 lg:cursor-pointer"
+							onClick={() => setSearchValue('')}
+						/>
+					</div>
 					{searchValue ? (
 						searchResult.length > 0 ? (
 							<div className="flex flex-col gap-y-2">
