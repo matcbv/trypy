@@ -52,7 +52,14 @@ export function Terminal({ subtopicData }: { subtopicData: SubtopicData }) {
 			try {
 				const user = await requireUser();
 
-				const title = subtopicData.title.split(' - ').at(-1);
+				let title: string;
+
+				const titleParts = subtopicData.title.split(' - ');
+				if (titleParts[0]!.trim() === 'Desafio final') {
+					title = titleParts.join(' - ');
+				} else {
+					title = titleParts.at(-1)!;
+				}
 
 				const batch = writeBatch(db);
 				batch.update(userDataRef(user.uid), {
