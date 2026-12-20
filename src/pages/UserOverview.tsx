@@ -149,7 +149,7 @@ export function UserOverview() {
 				<h1 className="mb-2 text-2xl font-bold">
 					Olá, {authState.data?.name}!
 				</h1>
-				<p>Continue sua jornada de aprendizado em Python.</p>
+				<p>Tudo pronto por aqui. Vamos continuar sua jornada em Python?</p>
 			</div>
 			<div className="mb-5">
 				<h2 className="mb-2 flex items-center gap-x-2 text-lg font-bold">
