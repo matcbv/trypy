@@ -59,17 +59,30 @@ export function Resolutions() {
 				/>
 			</div>
 			{authState.data && Object.keys(authState.data.resolutions).length > 0 ? (
-				searchResult.length > 0 ? (
-					<div className="flex flex-col gap-y-3">
-						{searchResult.map(({ code, slug, title }) => (
-							<ResolutionCard
-								key={slug}
-								slug={slug}
-								title={title}
-								code={code}
+				searchValue ? (
+					searchResult.length > 0 ? (
+						<div className="flex flex-col gap-y-3">
+							{searchResult.map(({ code, slug, title }) => (
+								<ResolutionCard
+									key={slug}
+									slug={slug}
+									title={title}
+									code={code}
+								/>
+							))}
+						</div>
+					) : (
+						<div className="flex flex-col items-center justify-center gap-y-2 rounded-full">
+							<img
+								src="/assets/images/not-found.png"
+								alt="Não encontrado"
+								className="opacity-50 drop-shadow-[0_0_20px_#ffffff]"
 							/>
-						))}
-					</div>
+							<p className="text-gray-400 text-shadow-[0_0_10px_#ffffff80]">
+								Nenhum resultado encontrado
+							</p>
+						</div>
+					)
 				) : (
 					<div className="flex flex-col gap-y-5">
 						{Object.entries(authState.data.resolutions).map(
