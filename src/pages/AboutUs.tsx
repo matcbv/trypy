@@ -75,9 +75,9 @@ export function AboutUs() {
 			</section>
 			<span className="block h-[2px] bg-white/50 bg-linear-to-r"></span>
 			<section className="mt-10 mb-30 flex flex-col justify-center">
-				<h1 className="text-title-4xl mb-10 font-bold lg:mb-20">
+				<h2 className="text-title-4xl mb-10 font-bold lg:mb-20">
 					Conheça nossa equipe
-				</h1>
+				</h2>
 				<div className="flex flex-col">
 					<div className="flex min-h-[250px] flex-col-reverse justify-center gap-x-10 gap-y-5 lg:flex-row">
 						<div className="flex max-w-[150px] flex-col gap-y-3 self-center">
@@ -87,9 +87,9 @@ export function AboutUs() {
 									alt="Matheus"
 									className="mb-2 rounded-full shadow-[0_0_20px_var(--color-glow-green)]/40"
 								/>
-								<h3 className="text-center text-sm font-bold">
+								<p className="text-center text-sm font-bold">
 									Criador e Professor da plataforma TryPy
-								</h3>
+								</p>
 							</div>
 							<div className="flex w-full justify-around">
 								{Object.entries(socialMediaMap).map(([key, { icon, link }]) =>
@@ -112,9 +112,9 @@ export function AboutUs() {
 						</div>
 						<div className="flex max-w-150 flex-col justify-between gap-y-5">
 							<div>
-								<h2 className="text-main-green text-title-2xl mb-4 font-bold">
+								<h3 className="text-main-green text-title-2xl mb-4 font-bold">
 									Matheus Cerqueira
-								</h2>
+								</h3>
 								<p className="text-section-lg">
 									Lorem ipsum dolor sit amet consectetur adipisicing elit. Non
 									consequuntur maiores quidem facilis blanditiis pariatur eos!
@@ -148,9 +148,9 @@ export function AboutUs() {
 									alt="Daniel"
 									className="mb-2 rounded-full shadow-[0_0_20px_var(--color-main-purple)]/30"
 								/>
-								<h3 className="text-center text-sm font-bold">
+								<p className="text-center text-sm font-bold">
 									Professor da plataforma TryPy
-								</h3>
+								</p>
 							</div>
 
 							<div className="flex w-full justify-around">
@@ -174,9 +174,9 @@ export function AboutUs() {
 						</div>
 						<div className="flex max-w-150 flex-col justify-between gap-y-5">
 							<div>
-								<h2 className="text-main-purple text-title-2xl mb-4 font-bold">
+								<h3 className="text-main-purple text-title-2xl mb-4 font-bold">
 									Daniel Ferrari
-								</h2>
+								</h3>
 								<p className="text-section-lg leading-7">
 									Sou o Daniel, formado em Engenharia de Software e técnico em
 									Informática, com experiência prática em Suporte e Infra. Meu

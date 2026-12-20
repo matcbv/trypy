@@ -214,7 +214,7 @@ export function Header() {
 						))}
 						{isVerified && (
 							<button
-								className="border-t border-t-gray-400 p-5 text-left"
+								className="border-t border-t-gray-400 p-5 text-left text-red-300"
 								onClick={() => void logoutWrapper()}
 							>
 								Deslogar

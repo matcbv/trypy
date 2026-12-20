@@ -37,7 +37,7 @@ export function Courses() {
 					<input
 						type="search"
 						value={searchValue}
-						className="w-full rounded-full border-2 border-white/10 bg-white/10 py-2 pr-8 pl-3 outline-none placeholder:text-gray-400 focus:shadow-[0_0_15px_#ffffff]/15 lg:cursor-pointer lg:transition-shadow lg:duration-300"
+						className="w-full rounded-full border-2 border-white/15 bg-white/10 py-2 pr-8 pl-3 outline-none placeholder:text-gray-400 focus:shadow-[0_0_15px_#ffffff]/15 lg:cursor-pointer lg:transition-shadow lg:duration-300"
 						onChange={(e) => setSearchValue(e.currentTarget.value)}
 						placeholder="Digite um nome ou palavra-chave"
 					/>
@@ -57,7 +57,7 @@ export function Courses() {
 						onBlur={toggleText}
 					>
 						<div
-							className={`flex cursor-pointer items-center justify-between rounded-md border-2 border-white/10 bg-white/10 p-2 focus:outline-none ${showCategories ? 'rounded-b-none' : 'rounded-b-md'}`}
+							className={`flex cursor-pointer items-center justify-between rounded-md border-2 border-white/15 bg-white/10 p-2 focus:outline-none ${showCategories ? 'rounded-b-none' : 'rounded-b-md'}`}
 							onClick={() => setShowCategories((prev) => !prev)}
 						>
 							<p className={`${category ? 'text-gray-200' : 'text-gray-400'}`}>
@@ -69,7 +69,7 @@ export function Courses() {
 							/>
 						</div>
 						<div
-							className={`${showCategories ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'} transition-[opacity, translate] absolute w-full rounded-b-md border-2 border-t-0 border-white/10 bg-white/10 duration-300`}
+							className={`${showCategories ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'} transition-[opacity, translate] absolute w-full rounded-b-md border-2 border-t-0 border-white/15 bg-white/10 duration-300`}
 						>
 							{categoriesMap.map((category, i) => (
 								<p
@@ -87,7 +87,7 @@ export function Courses() {
 					</div>
 					<button
 						type="button"
-						className="transition-[background-color, box-shadow] flex cursor-pointer items-center gap-x-2 rounded-md border-2 border-white/10 bg-white/10 px-4 py-2 duration-300 lg:hover:bg-white/15 lg:hover:shadow-[0_0_15px_#ffffff]/20"
+						className="transition-[background-color, box-shadow] flex cursor-pointer items-center gap-x-2 rounded-md border-2 border-white/15 bg-white/10 px-4 py-2 duration-300 lg:hover:bg-white/15 lg:hover:shadow-[0_0_15px_#ffffff]/20"
 						onClick={() => {
 							setSearchValue('');
 							setCategory('');

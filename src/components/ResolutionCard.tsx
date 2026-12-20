@@ -58,15 +58,6 @@ export function ResolutionCard({ slug, title, code }: ResolutionCardProps) {
 			<div className="border-b-main-purple flex items-center justify-between gap-x-3 border-b p-[10px]">
 				<p className="font-jetbrains text-xs">{title}</p>
 				<span className="flex shrink-0 gap-x-2">
-					<img
-						src="/assets/images/icons/redirect.png"
-						alt="Visitar exercício"
-						tabIndex={0}
-						role="button"
-						draggable={false}
-						className="lg:cursor-pointer"
-						onClick={() => void navigateToExercise(slug)}
-					/>
 					{isVisible ? (
 						<img
 							src="/assets/images/icons/hide.png"
@@ -88,6 +79,15 @@ export function ResolutionCard({ slug, title, code }: ResolutionCardProps) {
 							onClick={() => setIsVisible(true)}
 						/>
 					)}
+					<img
+						src="/assets/images/icons/redirect.png"
+						alt="Visitar exercício"
+						tabIndex={0}
+						role="button"
+						draggable={false}
+						className="lg:cursor-pointer"
+						onClick={() => void navigateToExercise(slug)}
+					/>
 					{isCopied ? (
 						<img
 							src="/assets/images/icons/success.png"

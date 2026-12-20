@@ -128,22 +128,20 @@ export function ModuleSideBar({
 		if (!dropdown || !arrow) return;
 
 		if (currentContainer.current) {
-			currentContainer.current.style =
-				'height: 0; padding: 0 16px; opacity: 0%';
+			currentContainer.current.style = 'height: 0; opacity: 0%';
 		}
-
 		if (currentArrowRef.current) {
 			currentArrowRef.current.style = 'transform: rotate(0deg)';
 		}
 
 		if (dropdown === currentContainer.current) {
-			dropdown.style = 'height: 0; padding: 0 16px; opacity: 0%';
+			dropdown.style = 'height: 0; opacity: 0%';
 			arrow.style = 'transform: rotate(0deg)';
 			currentContainer.current = null;
 			currentArrowRef.current = null;
 		} else {
 			const topicsHeight = dropdown.scrollHeight;
-			dropdown.style = `height: ${topicsHeight + 16}px; padding: 16px; opacity:100%`;
+			dropdown.style = `height: ${topicsHeight}px; opacity:100%`;
 			arrow.style = 'transform: rotate(180deg)';
 			currentContainer.current = dropdown;
 			currentArrowRef.current = arrow;
@@ -243,7 +241,7 @@ export function ModuleSideBar({
 				ref={sidebarRef}
 				className={`${isSidebarOpen ? 'visible left-0' : 'invisible -left-75'} absolute z-20 h-full w-75 rounded-lg bg-white/5 shadow-[0_0_20px_#ffffff]/5 backdrop-blur-lg transition-[left,visibility] duration-500 lg:relative lg:h-auto`}
 			>
-				<div className="customScrollbar sticky top-[70px] h-[calc(100vh-120px)] overflow-x-auto p-3 lg:h-fit">
+				<div className="customScrollbar sticky top-[70px] h-fit max-h-[calc(100vh-120px)] overflow-x-auto p-3">
 					<div className="relative mb-4">
 						<input
 							type="search"
@@ -271,7 +269,7 @@ export function ModuleSideBar({
 									}) => (
 										<div
 											key={subtopicSlug}
-											className="bg-module-background/80 flex items-center gap-x-2 rounded-md px-2 py-4"
+											className="bg-module-background/80 flex items-center gap-x-2 rounded-md px-2 py-4 lg:cursor-pointer"
 											onClick={() =>
 												void changeSubtopic({
 													topicSlug,
@@ -290,9 +288,7 @@ export function ModuleSideBar({
 												}
 												draggable={false}
 											/>
-											<p className="text-[0.8rem] lg:cursor-pointer">
-												{subtopicTitle}
-											</p>
+											<p className="text-[0.8rem]">{subtopicTitle}</p>
 										</div>
 									),
 								)}
@@ -314,10 +310,14 @@ export function ModuleSideBar({
 							{currentModule.topics?.map((topic, index) => (
 								<div
 									key={topic.slug}
-									className="bg-module-background/80 flex flex-col overflow-hidden rounded-lg lg:cursor-pointer"
-									onClick={() => handleClick({ topicSlug: topic.slug, index })}
+									className="bg-module-background/80 flex flex-col overflow-hidden rounded-lg"
 								>
-									<div className="flex h-[75px] w-full items-center justify-between gap-x-2 rounded-lg px-3">
+									<div
+										className="flex h-[75px] w-full items-center justify-between gap-x-2 rounded-lg px-3 lg:cursor-pointer"
+										onClick={() =>
+											handleClick({ topicSlug: topic.slug, index })
+										}
+									>
 										<div className="flex items-center gap-x-2">
 											<img
 												{...topicIconData(topic)}
@@ -343,38 +343,40 @@ export function ModuleSideBar({
 									</div>
 									<div
 										id={topic.slug}
-										className="bg-module-background h-0 px-4 opacity-0 transition-all duration-300"
+										className="bg-module-background h-0 opacity-0 transition-[height,opacity] duration-300"
 										ref={(el) => {
 											dropdownsContainer.current[index] = el;
 										}}
 									>
-										{topic.subtopics?.map((subtopic) => (
-											<div
-												key={subtopic.slug}
-												className="flex items-center gap-x-2 pb-4"
-												onClick={() =>
-													void changeSubtopic({
-														topicSlug: topic.slug,
-														subtopicSlug: subtopic.slug,
-														subtopicType: subtopic.subtopicType,
-													})
-												}
-											>
-												<img
-													className="w-5"
-													src={`/assets/images/icons/${progressState.doneSubtopics.includes(subtopic.slug) ? 'success' : 'circle'}.png`}
-													alt={
-														progressState.doneSubtopics.includes(subtopic.slug)
-															? 'Concluído'
-															: 'Incompleto'
+										<div className="flex flex-col items-start justify-center gap-y-4 p-4">
+											{topic.subtopics?.map((subtopic) => (
+												<div
+													key={subtopic.slug}
+													className="flex items-center gap-x-2 lg:cursor-pointer"
+													onClick={() =>
+														void changeSubtopic({
+															topicSlug: topic.slug,
+															subtopicSlug: subtopic.slug,
+															subtopicType: subtopic.subtopicType,
+														})
 													}
-													draggable={false}
-												/>
-												<p className="text-[0.8rem] lg:cursor-pointer">
-													{subtopic.title}
-												</p>
-											</div>
-										))}
+												>
+													<img
+														className="w-5"
+														src={`/assets/images/icons/${progressState.doneSubtopics.includes(subtopic.slug) ? 'success' : 'circle'}.png`}
+														alt={
+															progressState.doneSubtopics.includes(
+																subtopic.slug,
+															)
+																? 'Concluído'
+																: 'Incompleto'
+														}
+														draggable={false}
+													/>
+													<p className="text-[0.8rem]">{subtopic.title}</p>
+												</div>
+											))}
+										</div>
 									</div>
 								</div>
 							))}
