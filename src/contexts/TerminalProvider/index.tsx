@@ -125,6 +125,7 @@ export function TerminalProvider() {
 
 					setTerminalState((prev) => ({
 						...prev,
+						status: 'error',
 						error: formattedError,
 						solved: false,
 					}));
