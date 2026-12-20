@@ -145,7 +145,7 @@ export function Home() {
 	const [doneProgressSubtopics, setDoneProgressSubtopics] = useState<number[]>(
 		[],
 	);
-	const { terminalState, setTerminalState, runCode, stopCodeExecution } =
+	const { terminalState, runCode, stopCodeExecution } =
 		useSafeContext(TerminalContext);
 	const [userCode, setUserCode] = useState<string>('');
 	const [currentExample, setCurrentExample] = useState<string | null>(null);
@@ -282,7 +282,7 @@ export function Home() {
 									Pronto para começar sua jornada pela trilha de aprendizagem?
 								</p>
 								<Link
-									to="/playground"
+									to="/learning-path"
 									type="button"
 									className="lg:hover:bg-main-green/80 px-section-btn py-section-btn text-section-btn border-main-green relative inline-block cursor-pointer self-start rounded-md border bg-white/5 font-bold transition-all duration-300 lg:hover:border-black lg:hover:shadow-[0_0_15px_var(--color-main-green)]/30"
 								>
@@ -345,8 +345,8 @@ export function Home() {
 							<div className="flex flex-col">
 								<ul className="mb-5 flex flex-col gap-y-5">
 									{codeExamples.map(({ name, description, code }, i) => (
-										<div key={i}>
-											<li className="mb-3 flex items-center gap-x-3">
+										<li key={i}>
+											<div className="mb-3 flex items-center gap-x-3">
 												<input
 													type="radio"
 													id={name}
@@ -365,20 +365,15 @@ export function Home() {
 												>
 													{name}
 												</label>
-											</li>
+											</div>
 											<p className="text-section-sm">{description}</p>
-										</div>
+										</li>
 									))}
 								</ul>
 								<button
 									type="button"
 									className="form-btn text-section-base self-start"
 									onClick={() => {
-										setTerminalState((prev) => ({
-											...prev,
-											output: null,
-											solved: false,
-										}));
 										setCurrentExample(null);
 										setUserCode('');
 									}}
